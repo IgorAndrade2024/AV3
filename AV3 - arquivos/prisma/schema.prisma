@@ -1,0 +1,101 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+
+model Funcionario {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  telefone  String
+  endereco  String
+  login     String   @unique
+  senha     String
+  cargo     String   @default("operador")
+
+  // Relacionamentos
+  etapas    Etapa[]  @relation("EtapaFuncionarios")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Aeronave {
+  id         Int     @id @default(autoincrement())
+  modelo     String
+  capacidade Int
+  alcance    Int     // em km
+  tipo       String  @default("comercial")
+
+  // Relacionamentos
+  pecas      Peca[]
+  etapas     Etapa[]
+  testes     Teste[]
+  relatorios Relatorio[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Peca {
+  id         Int     @id @default(autoincrement())
+  nome       String
+  tipoPeca   String  @default("nacional")
+  fornecedor String
+  status     String  @default("producao")
+
+  // Relacionamentos
+  aeronaveId Int
+  aeronave   Aeronave @relation(fields: [aeronaveId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Etapa {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  prazo     DateTime // data limite
+  status    String   @default("pendente")
+
+  // Relacionamentos
+  aeronaveId Int
+  aeronave   Aeronave    @relation(fields: [aeronaveId], references: [id], onDelete: Cascade)
+  funcionarios Funcionario[] @relation("EtapaFuncionarios")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Teste {
+  id        Int     @id @default(autoincrement())
+  tipo      String
+  status    String  @default("reprovado")
+
+  // Relacionamentos
+  aeronaveId Int
+  aeronave   Aeronave @relation(fields: [aeronaveId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Relatorio {
+  id          Int      @id @default(autoincrement())
+  cliente     String
+  dataEntrega DateTime
+
+  // Relacionamentos
+  aeronaveId Int
+  aeronave   Aeronave  @relation(fields: [aeronaveId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

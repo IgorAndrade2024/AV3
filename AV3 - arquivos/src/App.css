@@ -1,0 +1,58 @@
+/* App.css - Estilos específicos da aplicação */
+
+/* Container principal */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+}
+
+/* Componentes específicos da aplicação */
+.card {
+  background-color: var(--color-bg-tertiary);
+  border: var(--border-width-thin) solid var(--color-border-primary);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.card:hover {
+  border-color: var(--color-border-secondary);
+  box-shadow: var(--shadow-md);
+}
+
+/* Logo */
+.logo {
+  height: 4rem;
+  padding: var(--space-md);
+  will-change: filter;
+  transition: filter var(--transition-normal);
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 1rem var(--color-border-focus));
+}
+
+/* Animações */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-spin {
+    animation: spin infinite 20s linear;
+  }
+}
+
+/* Documentação */
+.read-the-docs {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-md);
+}

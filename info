@@ -1,0 +1,19 @@
+login 
+
+pra administrador:
+adm
+123
+
+pra operador:
+ope
+123
+
+pra engenheiro:
+eng
+123
+
+rodar servidor em um terminal:
+npm run server
+
+rodar site em outro terminal:
+npm run dev
